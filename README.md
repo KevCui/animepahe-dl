@@ -5,20 +5,43 @@
 ## Table of Contents
 
 - [Dependency](#dependency)
+  - [./animepahe-dl.sh](#animepahe-dlsh)
+  - [./getcf.js](#getcfjs)
 - [How to use](#how-to-use)
+  - [Auto configuration](#auto-configuration)
+  - [Manual configuration](#manual-configuration)
+  - [Usage](#usage)
   - [Example](#example)
 - [Disclaimer](#disclaimer)
 
 ## Dependency
+
+### ./animepahe-dl.sh
 
 - [jq](https://stedolan.github.io/jq/)
 - [fzf](https://github.com/junegunn/fzf)
 - [yt-dlp with curl_cffi](https://github.com/yt-dlp/yt-dlp#impersonation): `pip install "yt-dlp[default,curl-cffi]"`
 - [curl-impersonate](https://github.com/lexiforest/curl-impersonate)
 
+### ./getcf.js
+
+- [playwright-core](https://github.com/microsoft/playwright)
+- [camoufox](https://www.npmjs.com/package/camoufox)
+
 ## How to use
 
-- Configuration
+### Auto configuration
+
+1. Install dependencies:
+
+```bash
+npm install camoufox playwright-core
+npx camoufox fetch
+```
+
+2. Run `./getcf.js` to generate new `config.json` file
+
+### Manual configuration
 
 1. Open browser, visit https://animepahe.pw, solve Cloudflare
 2. Get `cf_clearance` cookie value, and `user-agent` value from your browser
@@ -31,7 +54,7 @@
 }
 ```
 
-- Usage
+### Usage
 
 ```
 Usage:
