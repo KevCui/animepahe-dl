@@ -296,7 +296,7 @@ remove_slug() {
 get_slug_from_name() {
     # $1: anime name
     if [[ -n "${1:-}" ]]; then
-        grep -F "] $1" "$_ANIME_LIST_FILE" | tail -1 | remove_brackets
+        grep -F "] $1   " "$_ANIME_LIST_FILE" | tail -1 | remove_brackets
     fi
 }
 
