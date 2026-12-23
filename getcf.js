@@ -14,8 +14,22 @@ const watchdog = setTimeout(() => {
   process.exit(1);
 }, 180_000);
 
+const importCamoufox = async () => {
+  const emitWarning = process.emitWarning;
+  process.emitWarning = (warning, ...args) => {
+    const code = warning?.code ?? (typeof args[0] === 'object' ? args[0]?.code : args[1]);
+    if (code === 'CAMOUFOX_RENAMED') return;
+    emitWarning.call(process, warning, ...args);
+  };
+  try {
+    return await import('camoufox');
+  } finally {
+    process.emitWarning = emitWarning;
+  }
+};
+
 async function main() {
-  const { Camoufox } = await import('camoufox');
+  const { Camoufox } = await importCamoufox();
   log('launching camoufox');
 
   const browser = await Camoufox({
